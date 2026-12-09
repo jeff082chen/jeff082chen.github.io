@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>仙台七日行程 2027/2/1–2/7</title>
+<style>
+  :root {
+    --bg: #f6f3ec; --card: #fffdf8; --ink: #23201b; --muted: #6f685d;
+    --line: #e3ddd0; --accent: #9b3d2e; --accent-soft: #f3e3dc;
+    --ok: #2f6b4f; --ok-soft: #e1efe6; --warn: #8a6410; --warn-soft: #f6ecd2;
+    --shadow: 0 1px 2px rgba(40, 30, 10, .06), 0 4px 14px rgba(40, 30, 10, .05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17161a; --card: #201f24; --ink: #ece8e0; --muted: #a39c90;
+      --line: #34323a; --accent: #e08a76; --accent-soft: #3a2622;
+      --ok: #7fc7a2; --ok-soft: #1d3329; --warn: #e3c16a; --warn-soft: #3a3118;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.7 -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 0 16px 64px; }
+  header.hero { padding: 36px 0 12px; }
+  .eyebrow { color: var(--accent); font-size: 13px; letter-spacing: .14em; font-weight: 600; }
+  h1 { font-family: "Songti TC", "Noto Serif TC", "PMingLiU", serif; font-size: 34px; line-height: 1.25; margin: 6px 0 10px; }
+  .lede { color: var(--muted); margin: 0; }
+  nav.days {
+    position: sticky; top: 0; z-index: 5; background: var(--bg);
+    display: flex; gap: 6px; overflow-x: auto; padding: 10px 0; margin: 8px 0 4px;
+    border-bottom: 1px solid var(--line); scrollbar-width: none;
+  }
+  nav.days::-webkit-scrollbar { display: none; }
+  nav.days a {
+    flex: 0 0 auto; text-decoration: none; color: var(--ink); font-size: 14px;
+    padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card);
+  }
+  nav.days a.today { background: var(--accent); border-color: var(--accent); color: #fff; }
+  h2 { font-family: "Songti TC", "Noto Serif TC", "PMingLiU", serif; font-size: 22px; margin: 36px 0 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px; }
+  .card.today { border-color: var(--accent); }
+  .facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; }
+  .facts dt { color: var(--muted); white-space: nowrap; }
+  .facts dd { margin: 0; }
+  .day-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .day-date { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .day-title { font-size: 18px; font-weight: 700; margin: 0; }
+  .day-sum { color: var(--muted); margin: 0 0 10px; font-size: 15px; }
+  .tl { list-style: none; margin: 0; padding: 0; }
+  .tl li { display: grid; grid-template-columns: 62px 1fr; gap: 10px; padding: 8px 0; border-top: 1px dashed var(--line); }
+  .tl time { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 15px; }
+  .tl .what { font-weight: 600; }
+  .tl .note { display: block; color: var(--muted); font-size: 14px; font-weight: 400; }
+  .tl li.opt time, .tl li.opt .what { color: var(--muted); font-weight: 500; }
+  .tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; font-weight: 600; white-space: nowrap; }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .tag.plain { background: var(--accent-soft); color: var(--accent); }
+  .tip { margin: 12px 0 0; padding: 10px 12px; background: var(--warn-soft); color: var(--ink); border-radius: 10px; font-size: 14.5px; }
+  .tip b { color: var(--warn); }
+  ul.plain { margin: 0; padding-left: 20px; }
+  ul.plain li { margin: 4px 0; }
+  .check { list-style: none; margin: 0; padding: 0; }
+  .check li { border-top: 1px dashed var(--line); }
+  .check li:first-child { border-top: 0; }
+  .check label { display: flex; gap: 12px; padding: 10px 0; cursor: pointer; align-items: flex-start; }
+  .check input { width: 22px; height: 22px; margin: 3px 0 0; accent-color: var(--accent); flex: 0 0 auto; }
+  .check input:checked + span { color: var(--muted); text-decoration: line-through; }
+  .check small { display: block; color: var(--muted); }
+  .hint { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+  a { color: var(--accent); }
+  footer { color: var(--muted); font-size: 13px; margin-top: 40px; border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="eyebrow">SENDAI · 2027.02.01 – 02.07</div>
+    <h1>仙台七日行程</h1>
+    <p class="lede">四人、七天六夜。每天的集合時間、行程和要帶的東西都在這裡；出發前請把最下面的準備清單勾完。</p>
+  </header>
+
+  <nav class="days" id="daynav" aria-label="日期"></nav>
+
+  <h2 id="info">航班與住宿</h2>
+  <div class="card">
+    <dl class="facts">
+      <dt>去程</dt><dd>2/1（一）長榮 BR118　桃園 T2 10:15 → 仙台 14:25</dd>
+      <dt>回程</dt><dd>2/7（日）長榮 BR117　仙台 16:15 → 桃園 T2 19:30</dd>
+      <dt>住宿</dt><dd>天然温泉 杜都の湯 御宿 野乃仙台（六晚同一間）<br>
+        仙台市青葉區本町 2-2-5<br>
+        電話 <a href="tel:+81222165489">022-216-5489</a><br>
+        地下鐵南北線「廣瀨通」站東 2 出口旁，JR 仙台站西口步行約 12 分<br>
+        <a href="https://www.google.com/maps/search/?api=1&query=%E5%BE%A1%E5%AE%BF+%E9%87%8E%E4%B9%83%E4%BB%99%E5%8F%B0" target="_blank" rel="noopener">在地圖上開啟</a></dd>
+      <dt>飯店</dt><dd>15:00 入住、11:00 退房；頂樓有溫泉，晚上有免費宵夜拉麵</dd>
+    </dl>
+  </div>
+
+  <h2 id="itinerary">每日行程</h2>
+  <div id="days"></div>
+
+  <h2 id="notes">共同注意事項</h2>
+  <div class="card">
+    <ul class="plain">
+      <li><b>天氣</b>：仙台白天約 5°C、早晚 0°C 上下；藏王山頂常低於 -10°C 而且風大。松島、秋保的步道可能結冰，防滑的鞋比厚外套更重要。</li>
+      <li><b>藏王看天氣</b>：2/2 如果山上強風或纜車停駛，會和 2/4 對調，出發前一兩天決定。對調後草莓取消，2/2 晚餐不變。</li>
+      <li><b>現金</b>：藏王山頂餐廳、鹽竈市場攤位、松島烤牡蠣小屋只收現金，2/1 晚餐也可能不能刷卡。</li>
+      <li><b>免稅</b>：現在是「先付含稅價，出境時退稅」。免稅買的東西不能拆封、不能在日本用掉；2/7 到機場要先做免稅確認再託運。</li>
+      <li><b>分開行動</b>：2/4 下午和 2/6 傍晚可能各自活動，每個人的手機都要能上網，並記得飯店名稱。</li>
+      <li><b>2/7 最後一天</b>：行動電源只能隨身帶，不能放託運行李。</li>
+    </ul>
+  </div>
+
+  <h2 id="todo">出發前準備清單</h2>
+  <div class="card">
+    <p class="hint">每個人各自勾選；勾選只會記在自己的手機或電腦上，別人看不到。</p>
+    <ul class="check" data-list="todo"></ul>
+  </div>
+
+  <h2 id="pack">行李清單</h2>
+  <div class="card">
+    <ul class="check" data-list="pack"></ul>
+  </div>
+
+  <footer>
+    最後更新：2026/12/9。時間與營業資訊以出發前的確認為準；藏王巴士預計 1 月初開放預約，訂好後會更新。
+  </footer>
+</main>
+
+<script>
+const DAYS = [
+  { id: "d1", date: "2027-02-01", label: "2/1（一）", title: "抵達仙台",
+    sum: "下午到仙台，入住後散步，晚餐在仙台站旁。",
+    items: [
+      ["07:45", "桃園機場第二航廈集合", "長榮 BR118，10:15 起飛"],
+      ["14:25", "抵達仙台機場", "入境、領行李約 45–60 分"],
+      ["15:30", "搭機場線到仙台站", "約 25 分；出站步行約 12 分或搭地下鐵 1 站到飯店"],
+      ["16:15", "入住飯店", ""],
+      ["17:00", "定禪寺通、勾當台公園散步", "飯店走過去約 6 分；累了可以不去"],
+      ["18:30", "晚餐：伊達のくら 仙台朝市店", "牛舌、金華鯖、牡蠣的套餐；仙台站步行 2 分", "ok", "已訂"]
+    ] },
+  { id: "d2", date: "2027-02-02", label: "2/2（二）", title: "藏王樹冰",
+    sum: "全程最冷、最早出門的一天。搭直達巴士上山看樹冰，下山泡湯，傍晚回飯店休息再吃晚餐。",
+    items: [
+      ["07:20", "飯店大廳集合出發", "到仙台站東口 76 號乘車處，步行約 20 分"],
+      ["08:00", "直達巴士 → 藏王溫泉", "09:25 抵達", "warn", "1 月初訂票"],
+      ["09:45", "搭纜車上地藏山頂站", "山麓線＋山頂線，約 17 分"],
+      ["10:15", "看樹冰、拍照", "起霧時先在山頂站裡等一下"],
+      ["11:30", "午餐：山頂站內餐廳", "只收現金", "plain", "免預約"],
+      ["12:30", "下山，逛溫泉街或泡湯", "到 15:15"],
+      ["15:30", "直達巴士回仙台", "16:55 到仙台站東口"],
+      ["17:20", "回飯店休息、換衣服", "可以先泡頂樓溫泉"],
+      ["18:30", "晚餐：伊達のいろり焼 蔵の庄 総本店", "芹菜鍋與三陸鮮魚套餐；18:15 從飯店走過去", "ok", "已訂"]
+    ],
+    tip: "<b>穿著</b>：發熱衣、羽絨外套、毛帽、手套、圍巾、防水防滑鞋、暖暖包、太陽眼鏡。手機在低溫下很耗電，帶行動電源。" },
+  { id: "d3", date: "2027-02-03", label: "2/3（三）", title: "松島、爸爸生日晚餐",
+    sum: "上午搭松島灣觀光船，中午吃牡蠣，下午回飯店休息，晚上吃鰻魚會席慶生。",
+    items: [
+      ["07:45", "（自選）仙台朝市吃早餐", "7:30 出門；想去的人前一晚說一聲", "opt"],
+      ["08:30", "飯店出發", "到仙台站搭 9:00 的 JR 仙石線（地下月台）"],
+      ["09:39", "抵達松島海岸站", "出站直接走去碼頭買船票，離開船只剩約 13 分；要上廁所請先在仙台站"],
+      ["10:00", "松島灣觀光船", "約 50 分"],
+      ["11:00", "午餐：牡蠣ノ屋", "碼頭對面；趕在中午人潮前入座。中午吃簡單一點，晚上是會席", "plain", "免預約"],
+      ["12:00", "五大堂、海岸散步", ""],
+      ["13:15", "瑞巖寺，或福浦橋與福浦島", "到 14:45"],
+      ["15:00", "搭 JR 回仙台", "約 15:45 到，回飯店休息"],
+      ["17:45", "飯店出發", "步行約 10 分"],
+      ["18:00", "生日晚餐：割烹蒲焼 大観楼", "1822 年創業的鰻魚老店，包廂、鰻魚會席", "ok", "已訂"]
+    ] },
+  { id: "d4", date: "2027-02-04", label: "2/4（四）", title: "採草莓＋休息日",
+    sum: "上午去農場採草莓，中午回市區，下午自由活動。午餐和晚餐都在飯店附近，不預約。",
+    items: [
+      ["07:45", "（自選）仙台朝市吃早餐", "吃完直接從仙台站搭地下鐵去農場", "opt"],
+      ["09:15", "飯店出發", "地下鐵到泉中央再轉計程車，或直接搭計程車約 30 分"],
+      ["09:45", "到一苺一笑 松森農場", "等 10:00 開園；40 分鐘草莓吃到飽"],
+      ["11:00", "回市區", ""],
+      ["12:00", "午餐：飯店附近", "牛舌（旨味太助、司）、拉麵（嘉一）或仙台站 3 樓", "plain", "免預約"],
+      ["下午", "自由活動", "一番町與拱廊商店街逛街、仙台朝市，或回飯店休息"],
+      ["18:30", "晚餐：飯店附近", "燒鳥與芹菜鍋（焼助）、痛風鍋（斎太郎）、北寄貝飯（和咲美）等", "plain", "免預約"]
+    ] },
+  { id: "d5", date: "2027-02-05", label: "2/5（五）除夕", title: "鹽竈市場、水族館、Outlet",
+    sum: "上午在魚市場吃自己配的海鮮丼，下午水族館，傍晚逛 Outlet 並在那裡吃晚餐。走路較多的一天。",
+    items: [
+      ["08:30", "飯店出發", "仙台站搭 JR 仙石線到東鹽釜，出站步行約 15 分"],
+      ["09:30", "早午餐：鹽竈水產物仲卸市場", "各攤買生魚片、配白飯做海鮮丼；多數攤位收現金", "plain", "免預約"],
+      ["11:15", "前往水族館", "搭計程車約 20 分"],
+      ["12:15", "仙台海之杜水族館", "到 15:00；入館先看表演時間"],
+      ["15:15", "三井 Outlet Park 仙台港", "從水族館步行約 15 分"],
+      ["18:00", "晚餐：Outlet 美食街", "東北各地小吃，各自點", "plain", "免預約"],
+      ["19:00", "回飯店", "JR 中野榮站 → 仙台站，或東西多就搭計程車"]
+    ],
+    tip: "<b>免稅購物</b>：結帳先付含稅價，東西不要拆封，收據留好，2/7 在機場辦退稅。" },
+  { id: "d6", date: "2027-02-06", label: "2/6（六）", title: "秋保大瀑布、秋保溫泉",
+    sum: "搭快速巴士去看瀑布，中午在秋保溫泉街吃飯，下午回飯店休息，晚餐在飯店附近。",
+    items: [
+      ["08:45", "（自選）仙台朝市吃早餐", "吃完走到仙台站前 8 號乘車處", "opt"],
+      ["10:00", "飯店出發", "步行約 12 分到仙台站前 8 號乘車處"],
+      ["10:25", "快速巴士 → 秋保大瀑布", "11:25 抵達"],
+      ["11:25", "觀瀑台看瀑布", "路面沒結冰再走下去瀑潭"],
+      ["12:30", "搭巴士到秋保溫泉", "約 25 分"],
+      ["13:00", "午餐：秋保溫泉街", "古民家餐廳アキウ舎、蕎麥麵市太郎；超市さいち的萩餅是名物", "plain", "免預約"],
+      ["14:00", "搭巴士回仙台", "約 50–60 分，回飯店休息"],
+      ["18:00", "晚餐：飯店附近", "週六人多，早一點入座", "plain", "免預約"]
+    ] },
+  { id: "d7", date: "2027-02-07", label: "2/7（日）", title: "仙台城跡、回台灣",
+    sum: "早上退房後去仙台城跡，中午在仙台站吃飯，下午搭機回台灣。今天每一段都要準時。",
+    items: [
+      ["09:00", "退房，行李寄放飯店", "前一晚先把行李整理好"],
+      ["09:15", "搭計程車 → 仙台城跡", "約 15 分"],
+      ["09:30", "仙台城跡", "伊達政宗騎馬像、石牆、俯瞰市區；到 10:45"],
+      ["10:45", "搭計程車回飯店拿行李", ""],
+      ["11:15", "帶行李到仙台站", ""],
+      ["11:30", "午餐：仙台站 3 樓牛舌通、壽司通", "週日中午要排隊，可以分開吃", "plain", "免預約"],
+      ["13:10", "搭機場線 → 仙台機場", "約 25 分；最晚搭 13:30 那班"],
+      ["13:35", "機場：先辦免稅確認，再報到、託運", ""],
+      ["16:15", "長榮 BR117 起飛", "19:30 抵達桃園第二航廈"]
+    ] }
+];
+
+const LISTS = {
+  todo: [
+    ["passport", "確認護照", "英文姓名和機票一致，效期到回國日之後"],
+    ["vjw", "登錄 Visit Japan Web", "出發前一到兩週，每個人各自填入境與海關資料，把 QR code 截圖存好"],
+    ["net", "準備上網方式", "日本 eSIM、漫遊或 Wi-Fi 分享器；每個人都要能上網"],
+    ["cash", "換日圓現金", "市場、山頂餐廳、部分餐廳只收現金"],
+    ["ic", "準備交通卡", "iPhone 可在 Apple 錢包加入 Suica；或到仙台再買"],
+    ["ins", "確認旅遊保險", "旅遊平安險與不便險"],
+    ["hotel", "把飯店名稱和地址存進手機", "天然温泉 杜都の湯 御宿 野乃仙台，仙台市青葉區本町 2-2-5"],
+    ["bag", "確認託運行李額度", "去程留空間給 Outlet 和伴手禮"]
+  ],
+  pack: [
+    ["p1", "護照、手機、充電器、行動電源", "行動電源只能放隨身行李"],
+    ["p2", "防水防滑的鞋子", "雪地和結冰步道都會走到"],
+    ["p3", "羽絨外套、發熱衣、發熱褲", "洋蔥式穿法，室內很暖"],
+    ["p4", "毛帽、手套、圍巾", "藏王山頂一定要"],
+    ["p5", "暖暖包、太陽眼鏡", "雪地反光很刺眼"],
+    ["p6", "保濕乳液、護唇膏", "冬天很乾"],
+    ["p7", "常備藥品", "個人藥物、腸胃藥、感冒藥"],
+    ["p8", "可折疊的購物袋或備用行李袋", "回程裝戰利品"]
+  ]
+};
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+// 以日本時間判斷「今天」
+const todayJST = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+
+const nav = document.getElementById("daynav");
+const wrap = document.getElementById("days");
+DAYS.forEach(d => {
+  const isToday = d.date === todayJST;
+  const a = document.createElement("a");
+  a.href = "#" + d.id; a.textContent = d.label.replace(/（(.)）.*/, "（$1）");
+  if (isToday) a.className = "today";
+  nav.appendChild(a);
+
+  const rows = d.items.map(it => {
+    const [t, what, note, kind, tag] = it;
+    const opt = kind === "opt";
+    const tagHtml = tag ? `<span class="tag ${esc(kind)}">${esc(tag)}</span>` : "";
+    return `<li class="${opt ? "opt" : ""}"><time>${esc(t)}</time><div><span class="what">${esc(what)}</span>${tagHtml}${note ? `<span class="note">${esc(note)}</span>` : ""}</div></li>`;
+  }).join("");
+  const sec = document.createElement("section");
+  sec.className = "card" + (isToday ? " today" : ""); sec.id = d.id;
+  sec.innerHTML = `<div class="day-head"><span class="day-date">${esc(d.label)}</span><h3 class="day-title">${esc(d.title)}</h3>${isToday ? '<span class="tag plain">今天</span>' : ""}</div>
+    <p class="day-sum">${esc(d.sum)}</p><ul class="tl">${rows}</ul>${d.tip ? `<p class="tip">${d.tip}</p>` : ""}`;
+  wrap.appendChild(sec);
+});
+[["#todo", "準備清單"], ["#pack", "行李"]].forEach(([h, t]) => { const a = document.createElement("a"); a.href = h; a.textContent = t; nav.appendChild(a); });
+
+// 勾選狀態只存在瀏覽器本機
+const KEY = "sendai2027-checks";
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
+document.querySelectorAll("ul.check").forEach(ul => {
+  const name = ul.dataset.list;
+  LISTS[name].forEach(([id, text, sub]) => {
+    const k = name + ":" + id;
+    const li = document.createElement("li");
+    li.innerHTML = `<label><input type="checkbox" ${saved[k] ? "checked" : ""}><span>${esc(text)}${sub ? `<small>${esc(sub)}</small>` : ""}</span></label>`;
+    li.querySelector("input").addEventListener("change", e => {
+      saved[k] = e.target.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (err) {}
+    });
+    ul.appendChild(li);
+  });
+});
+
+if (DAYS.some(d => d.date === todayJST) && !location.hash) {
+  const el = document.getElementById(DAYS.find(d => d.date === todayJST).id);
+  if (el) el.scrollIntoView();
+}
+</script>
+</body>
+</html>
