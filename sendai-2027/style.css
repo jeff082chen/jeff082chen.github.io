@@ -411,3 +411,8 @@ dialog::backdrop{background:#04152875;backdrop-filter:blur(5px);-webkit-backdrop
 @media(max-width:815px) and (orientation:landscape){
  .gallery{min-height:650px}
 }
+
+.prepItem:has(.bookingLink){border-bottom:1px solid #173b481a;padding-bottom:10px}
+.prepItem:has(.bookingLink) .checkrow{border:0;padding-bottom:3px}
+.bookingLink{display:inline-flex;align-items:center;min-height:44px;margin-left:34px;color:#145270;text-underline-offset:4px;font-size:.94rem;font-weight:700}
+.bookingLink:focus-visible{outline:2px solid currentColor;outline-offset:2px}

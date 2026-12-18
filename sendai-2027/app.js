@@ -4,7 +4,7 @@ const views = { a:'雪境旅誌', c:'集章地圖' };
 const titles=['抵達仙台','藏王樹冰','松島與生日宴','草莓與休息日','鹽竈與仙台港','秋保大瀑布','仙台城跡'];
 const short=['初抵仙台','藏王樹冰','松島灣','採草莓','仙台港','秋保大瀑布','仙台城跡'];
 const english=['SENDAI','MOUNT ZAO','MATSUSHIMA','MATSUMORI','SHIOGAMA','AKIU FALLS','AOBA CASTLE'];
-const captions=['定禪寺通的燈亮了。今晚從一頓牛舌晚餐開始。','搭上纜車，穿過整片樹冰。午後下山，泡一場溫泉。','白天搭船遊松島，晚上吃鰻魚會席，幫爸爸慶生。','在溫室裡採草莓，把下午留給自己。','早上在市場配一碗海鮮丼，下午去水族館，除夕夜逛 Outlet。','從雪林裡的瀑布走到溫泉街，帶一盒萩餅回仙台。','最後再看一眼城下的仙台，吃完午餐，搭機回家。'];
+const captions=['定禪寺通的燈亮了。今晚從一頓牛舌晚餐開始。','搭上纜車，穿過整片樹冰。午後下山，漫步溫泉街。','先吃牡蠣，再搭船遊松島。晚上吃鰻魚會席，幫爸爸慶生。','在溫室裡採草莓，把下午留給自己。','早上在市場配一碗海鮮丼，下午去水族館，除夕夜逛 Outlet。','從雪林裡的瀑布走到溫泉街，帶一盒萩餅回仙台。','最後再看一眼城下的仙台，吃完午餐，搭機回家。'];
 const colors=['#21487d','#bf402f','#18674f','#c93a53','#195b87','#096b70','#754039','#b23725'];
 const coords=[[50,55],[18,25],[82,30],[50,25],[79,72],[16,59],[30,86],[51,37]];
 const wd=['MON','TUE','WED','THU','FRI','SAT','SUN'];
@@ -52,8 +52,8 @@ const checked=()=>checkIDs.filter(key=>checks[key]).length;
 const plan=(i=day)=>{
  const d=DAYS[i],base={...d,k:i,headline:titles[i],cap:captions[i],label:short[i]};
  if(!alt||![1,3].includes(i))return base;
- if(i===1)return {...base,k:7,title:'仙台自由日',headline:'仙台自由日',cap:'風雪備案。留在市區自由活動，晚上照原訂時間吃芹菜鍋。',label:'仙台散策',sum:'取消草莓農場，白天暫留在市區。18:15 從飯店走去餐廳。',warm:1,tip:'',items:[['白天','shop','市區自由活動','備案示意，白天細節待確認'],d.items.at(-1)]};
- return {...base,k:1,title:'藏王樹冰',headline:'藏王樹冰',label:short[1],cap:captions[1],warm:3,tip:DAYS[1].tip,sum:'改在 2/4 上山，巴士與纜車須重新確認。以下暫用原定時刻。',items:[...DAYS[1].items.slice(0,-1).map(it=>['08:00','09:45','15:30'].includes(it[0])?[...it.slice(0,4),'todo','待確認']:it),d.items.at(-1)]};
+ if(i===1)return {...base,k:7,title:'仙台自由日',headline:'仙台自由日',cap:'風雪備案。留在市區自由活動，晚上照原訂時間吃芹菜鍋。',label:'仙台散策',sum:'白天留在市區，18:15 前從飯店走去餐廳。',warm:1,tip:'',items:[['白天','shop','市區自由活動','備案示意，白天細節待確認'],d.items.at(-1)]};
+ return {...base,k:1,title:'藏王樹冰',headline:'藏王樹冰',label:short[1],cap:captions[1],warm:3,tip:DAYS[1].tip,sum:'改在 2/4 看樹冰，先確認來回座位及纜車票。若已訂草莓，記得取消。以下為暫排時刻。',items:[...DAYS[1].items.slice(0,-1).map(it=>it[4]==='todo'?[...it.slice(0,4),'todo','待確認']:it[0]==='17:20'?[...it.slice(0,3),'返回飯店，晚餐在附近自由選擇。','opt']:it),d.items.at(-1)]};
 };
 const photo=d=>d.k===7?1:d.k+1;
 const label=d=>d.k===7?'SENDAI':english[d.k];
@@ -148,9 +148,9 @@ function kit(){
  <div class="acts"><button class="cta" data-drv="hotel">${icon('taxi')}給司機看</button>${maplink('hotel')}<a class="soft" href="tel:+81222165489">${icon('tel')}電話</a></div></div>
  <div class="passes">${[['2/1','BR118','TPE','SDJ','10:15','14:25'],['2/7','BR117','SDJ','TPE','16:15','19:30']].map(([n,f,a,b,t,r])=>`<div><label>${n}　長榮 ${f}</label><div class="flights"><b>${a}<small>${t}</small></b>${icon('fly')}<b>${b}<small>${r}</small></b></div></div>`).join('')}</div>
  <small class="footnote">桃園機場第二航廈，航班時間均為當地時間。</small>
- ${hLink('driver','日文地址卡','card','4 個地點')}${hLink('prep','出發前準備','bag',checked()+' / 16')}${hLink('swap','藏王換日預演','swap',alt?'預演中':'2/2 與 2/4')}${hLink('tips','旅途備忘','book','6 則')}${hLink('day',plan().n+' 行程','list',plan().headline)}
+ ${hLink('driver','日文地址卡','card','4 個地點')}${hLink('prep','出發前準備','bag',checked()+' / '+checkIDs.length)}${hLink('swap','藏王換日預演','swap',alt?'預演中':'2/2 與 2/4')}${hLink('tips','旅途備忘','book','6 則')}${hLink('day',plan().n+' 行程','list',plan().headline)}
  <button class="cta shareTrip" data-action="share">${icon('share')}${alt?'分享原行程':'分享 '+plan().n+' '+views[view]}</button><p role="status" class="shareFeedback"></p>
- <p class="footnote">行程更新於 2026/12/9。車次、預訂及營業時間請在出發前再確認。情境圖與集章地圖為 AI 繪製，實際位置請開啟地圖查詢。</p>`;
+ <p class="footnote">行程更新於 2026/12/19。車次、預訂及營業時間請在出發前再確認。情境圖與集章地圖為 AI 繪製，實際位置請開啟地圖查詢。</p>`;
 }
 // Taiwan gathering time precedes JST by one hour. All other event starts are in Japan.
 function itemTime(item){
@@ -186,16 +186,19 @@ function fullDay(){
 }
 function dayRows(){
  const d=plan(),live=liveItem();
- const rows=d.items.filter(it=>!filter||(filter==='ride'?(MOVE.has(it[1])||it[2].includes('搭纜車')):it[1]==='eat'));
+ const rows=d.items.filter(it=>!filter||(filter==='ride'?(MOVE.has(it[1])||it[1]==='boat'||it[2].includes('搭纜車')):it[1]==='eat'));
  return rows.map(it=>{
    const [t,cat,title,n,kind,tag,drv]=it;
+   const booking=kind==='todo'&&!(alt&&(day===1||day===3)) ? (day===1?(cat==='bus'?'zao-bus':'zao-rope'):day===2?'oyster':day===3?'strawberry':'') : '';
+   const marked=booking&&checks['reserve:'+booking];
    const active=it===live?.item;
    return `<article class="detail${active?' active':''}"${active?' aria-current="step"':''}>
      <time>${t}</time><span class="dot">${icon(title.includes('搭纜車')?'gondola':cat)}</span>
      <div><strong>${title}</strong>
        ${active?`<span class="flag live">${live.label}</span>`:''}
-       ${tag||kind==='opt'?`<span class="flag ${kind}">${tag||'可選'}</span>`:''}
+       ${tag||kind==='opt'?`<span class="flag ${marked?'ok':kind}">${marked?'本機已勾選':tag||'可選'}</span>`:''}
        ${n?`<p>${n}</p>`:''}
+       ${booking?`<div class="acts"><button class="soft" data-open="prep">${icon('list')}預約清單</button></div>`:''}
        ${drv?`<div class="acts"><button class="soft" data-drv="${drv}">${icon('taxi')}給司機看</button>${maplink(drv)}</div>`:''}
      </div></article>`;
  }).join('')||'<p>備案尚未安排這類行程。</p>';
@@ -206,20 +209,20 @@ function applyFilter(f){
  $('.journey').innerHTML=dayRows();
 }
 function swap(){
- return `<p class="intro">藏王強風或纜車停駛時，可將上山行程移到 2/4。這裡只預演兩天的安排，不會更動訂位。</p><div class="changes">
- ${[['2/2・週二','藏王樹冰、泡湯','取消採草莓，白天暫列市區自由活動。','18:30 蔵の庄 総本店，維持原訂。'],['2/4・週四','松森農場、自由活動','改去藏王。沿用原定上下山時刻試排，交通與纜車需重新確認。','晚餐仍在飯店附近，免預約。']].map(([n,a,b,c])=>`<article><h3>${n}</h3><small>原行程</small><p>${a}</p><small>強風備案</small><p>${b}</p><p class="keep">${icon('eat')}${c}</p></article>`).join('')}</div>
+ return `<p class="intro">先確認 2/4 來回各有四席，再處理原票。巴士線上刷卡後需退票重訂，纜車網路票除停駛外原則上不退款。此處只預演行程，不更動訂位。</p><div class="changes">
+ ${[['2/2・週二','藏王樹冰、溫泉街散步','農場週二休，白天在仙台市區自由活動。','18:30 蔵の庄 総本店，維持原訂。'],['2/4・週四','松森農場、自由活動','改去藏王。若已預約草莓，最晚 2/4 日本時間 08:00 前取消。','晚餐仍在飯店附近，免預約。']].map(([n,a,b,c])=>`<article><h3>${n}</h3><small>原行程</small><p>${a}</p><small>強風備案</small><p>${b}</p><p class="keep">${icon('eat')}${c}</p></article>`).join('')}</div>
  <button class="cta full" data-action="swap">${icon('swap')}${alt?'恢復原行程':'套用備案並查看 2/2'}</button>`;}
 function checklist(){
- return `<div class="progress"><strong id="tally">${checked()} / 16</strong><progress value="${checked()}" max="16"></progress></div>
- <small class="footnote">${saved?'勾選進度只存在此瀏覽器，每個人可以各自準備。':'此瀏覽器目前只能暫存進度。'}</small>
- ${Object.entries(LISTS).map(([k,list])=>`<h3 class="sechead">${list.title}</h3>${list.items.map(([id,title,sub])=>`<label class="checkrow"><input type="checkbox" data-box="${k+':'+id}" ${checks[k+':'+id]?'checked':''}><span><strong>${title}</strong><small>${sub}</small></span></label>`).join('')}`).join('')}`;
+ return `<div class="progress"><strong id="tally">${checked()} / ${checkIDs.length}</strong><progress value="${checked()}" max="${checkIDs.length}"></progress></div>
+ <small class="footnote">${saved?'勾選進度只存在此瀏覽器，勾選不會送出預約。':'此瀏覽器目前只能暫存進度。'}</small>
+ ${Object.entries(LISTS).map(([k,list])=>`<h3 class="sechead">${list.title}</h3>${list.items.map(([id,title,sub,url])=>`<div class="prepItem"><label class="checkrow"><input type="checkbox" data-box="${k+':'+id}" ${checks[k+':'+id]?'checked':''}><span><strong>${title}</strong><small>${sub}</small></span></label>${url?`<a class="bookingLink" href="${url}" target="_blank" rel="noopener noreferrer">${id==='strawberry'?'農場預約系統':id==='oyster'?'餐廳官網訂位':id==='zao-bus'?'巴士班次與訂票':'纜車票務資訊'} ↗</a>`:''}</div>`).join('')}`).join('')}`;
 }
 function album(){
  return `<p class="intro">已收集 ${stampCount()} / 7 枚，${saved?'儲存在此瀏覽器。':'本次暫存。'}點選一枚旅印可回到景點。</p><div class="album">${DAYS.map((x,i)=>{const d=plan(i);return `<div style="color:${colors[d.k]}"><button data-place="${i}" class="${stamps[d.k]?'':'unstamped'}">${seal(d.k,i)}<b>${d.label}</b></button>${stamps[d.k]?`<button class="undo" data-remove="${d.k}">撤銷蓋章</button>`:''}</div>`}).join('')}</div>`;
 }
 function drvList(){return Object.entries(DRV).map(([k,d])=>`<button class="lineBtn" data-drv="${k}">${icon('taxi')}<b>${d.zh}</b></button>`).join('')}
 function tips(){
- const notes=[["天氣","仙台白天約 5°C、早晚 0°C 上下；藏王山頂常低於 -10°C 而且風大。松島、秋保的步道可能結冰，防滑的鞋比厚外套更重要。"],["藏王看天氣","2/2 如果山上強風或纜車停駛，會和 2/4 對調，出發前一兩天決定。對調後草莓取消，2/2 晚餐不變。"],["帶現金","藏王山頂餐廳、鹽竈市場攤位、松島烤牡蠣小屋只收現金，2/1 晚餐也可能不能刷卡。"],["購物","現在是先付含稅價、出境時退稅。免稅買的東西不能拆封、不能在日本用掉；2/7 到機場要先做免稅確認再託運。"],["分開行動","2/4 下午和 2/6 傍晚可能各自活動。每個人的手機都要能上網，並記得飯店名稱。"],["行動電源","只能放隨身行李，不能託運。2/7 收行李時記得拿出來。"]];
+ const notes=[["天氣","仙台白天約 5°C、早晚 0°C 上下；藏王山頂常低於 -10°C 而且風大。松島、秋保的步道可能結冰，防滑的鞋比厚外套更重要。"],["藏王看天氣","1/29 起查看山區預報。若 2/2 天候不佳，先確認 2/4 車票與纜車，再決定是否換日。2/2 晚餐不變。"],["帶現金","藏王山頂餐廳、鹽竈市場攤位、松島烤牡蠣小屋只收現金，2/1 晚餐也可能不能刷卡。"],["購物","現在是先付含稅價、出境時退稅。消耗品免特殊封袋，食品和化妝品請勿在日本消耗。同筆商品缺一件可能整筆無法退款。2/7 到機場一樓完成免稅確認，再到二樓託運。"],["分開行動","2/4 下午和 2/6 傍晚可能各自活動。每個人的手機都要能上網，並記得飯店名稱。"],["行動電源","每人最多兩個，隨身攜帶，不能託運或放上方行李櫃。機上禁止使用或充電。"]];
  return '<p class="footnote">四個人，七天六夜。出發前請一起確認。</p>'+notes.map(([t,n])=>`<section class="memo"><h3>${t}</h3><p>${n}</p></section>`).join('');
 }
 const contents={kit,day:fullDay,driver:drvList,prep:checklist,swap,album,tips};
@@ -301,7 +304,7 @@ async function shareTrip(){
 }
 document.addEventListener('change',e=>{
  const id=e.target.dataset.box;if(!id)return;
- checks[id]=e.target.checked;write('checks',checks);$('#tally').textContent=checked()+' / 16';$('progress').value=checked();$('.progress').classList.toggle('complete',checked()===checkIDs.length);
+ checks[id]=e.target.checked;write('checks',checks);$('#tally').textContent=checked()+' / '+checkIDs.length;$('progress').value=checked();$('.progress').classList.toggle('complete',checked()===checkIDs.length);
 });
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
